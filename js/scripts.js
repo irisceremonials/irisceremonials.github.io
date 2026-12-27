@@ -1,4 +1,4 @@
-// Contact form. The form service URL goes in data-endpoint in contact.html (see README.md).
+// Contact form, sent through the service set in data-endpoint in contact.html (see README.md).
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("contact-form");
   if (!form) return;
@@ -29,7 +29,8 @@ document.addEventListener("DOMContentLoaded", () => {
         headers: { Accept: "application/json" },
         body: new FormData(form),
       });
-      if (!response.ok) throw new Error(response.status);
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
       form.reset();
       form.classList.remove("was-validated");
       say("Thank you, your message has been sent.");

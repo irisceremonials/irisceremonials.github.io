@@ -15,12 +15,8 @@ Sito del duo Iris Ceremonials. HTML, Bootstrap 5.2.3 e JavaScript, senza build: 
 
 Menu e pulsanti social sono ripetuti in ogni pagina: se cambia una voce, va cambiata in tutte e quattro.
 
-## Attivare il modulo contatti
+## Modulo contatti
 
-GitHub Pages non può inviare email, quindi serve un servizio esterno.
+GitHub Pages non può inviare email, quindi i messaggi passano da [Web3Forms](https://web3forms.com), che li manda all'email con cui è stata creata la chiave.
 
-1. Creare un modulo su [Formspree](https://formspree.io) con l'email che deve ricevere i messaggi.
-2. Copiare l'indirizzo del modulo, del tipo `https://formspree.io/f/abcdwxyz`.
-3. In `contact.html` inserirlo in `data-endpoint=""`.
-
-Finché `data-endpoint` è vuoto, chi preme "Send" legge che il modulo non è ancora attivo.
+La chiave è in `contact.html`, nel campo `access_key`. È pubblica per come funziona il servizio: serve solo a mandare messaggi a quell'email. Per cambiare destinatario si crea una nuova chiave su Web3Forms e si sostituisce lì.

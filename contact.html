@@ -37,22 +37,25 @@
 
   <main id="main">
     <!-- Contact: photo behind the whole page, form on top.
-         Set data-endpoint to the form service URL (see README.md) -->
+         Messages go through Web3Forms (see README.md) -->
     <section class="contact">
       <img class="contact-photo" src="assets/img/contact-main-2400.webp" srcset="assets/img/contact-main-900.webp 900w, assets/img/contact-main-1600.webp 1600w, assets/img/contact-main-2400.webp 2400w" sizes="(max-aspect-ratio: 4/3) 140vh, 100vw" width="2400" height="1730" alt="" fetchpriority="high">
       <div class="contact-body">
         <h1>Contact Us</h1>
         <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <form id="contact-form" data-endpoint="" novalidate>
+        <form id="contact-form" data-endpoint="https://api.web3forms.com/submit" novalidate>
+          <input type="hidden" name="access_key" value="bd859e03-fee3-4e90-9d45-50e8107be520">
+          <input type="hidden" name="subject" value="New enquiry from the Iris Ceremonials website">
+          <input type="hidden" name="from_name" value="Iris Ceremonials website">
           <div class="row g-4">
             <div class="col-sm-6">
               <label class="form-label" for="first-name">First Name</label>
-              <input class="form-control" id="first-name" name="first_name" type="text" autocomplete="given-name" required>
+              <input class="form-control" id="first-name" name="First name" type="text" autocomplete="given-name" required>
               <div class="invalid-feedback">Please enter your first name.</div>
             </div>
             <div class="col-sm-6">
               <label class="form-label" for="last-name">Last Name</label>
-              <input class="form-control" id="last-name" name="last_name" type="text" autocomplete="family-name" required>
+              <input class="form-control" id="last-name" name="Last name" type="text" autocomplete="family-name" required>
               <div class="invalid-feedback">Please enter your last name.</div>
             </div>
             <div class="col-12">
@@ -67,11 +70,10 @@
             </div>
             <div class="col-12">
               <label class="form-label" for="referral">How did you hear about us?</label>
-              <input class="form-control" id="referral" name="referral" type="text">
+              <input class="form-control" id="referral" name="How did you hear about us?" type="text">
             </div>
             <div class="trap" aria-hidden="true">
-              <label for="website">Leave this field empty</label>
-              <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+              <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
             </div>
             <div class="col-12">
               <button class="btn btn-light-solid" type="submit">Send</button>

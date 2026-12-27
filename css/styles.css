@@ -158,11 +158,12 @@ p:last-child { margin-bottom: 0; }
   .feature { height: 118vw; min-height: 420px; }
   #ceremonies { height: calc(118vw + var(--header)); }
   .performances-list { gap: 4rem; }
-  .touch-home > img { object-position: 51% 0; transform: scale(1.1); transform-origin: 50% 100%; }
+  .touch-home > img { object-position: 45% 0; transform: none; }
+  .touch-home .touch-phrase { font-size: clamp(2rem, 9.4vw, 2.3rem); }
   .touch-artists > img { object-position: 56% 0; transform: none; }
   .touch-portfolio { height: 420px; }
   .touch-portfolio .btn-light-solid { min-width: 240px; }
   .touch-portfolio > img { transform: scale(1.24); transform-origin: 66.7% 88%; }
-  .hero-artists { height: 118vw; min-height: 0; }
-  .hero-artists > img { object-position: 72% 50%; }
+  .hero-artists { height: 118vw; min-height: 0; background: #C2B9B6; }
+  .hero-artists > img { top: 22px; height: calc(100% - 22px); object-position: 66% 50%; }
 }
