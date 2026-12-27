@@ -108,11 +108,12 @@ p:last-child { margin-bottom: 0; }
 .touch-portfolio { height: clamp(420px, 44vw, 800px); }
 .touch-portfolio > img { object-position: 50% 0; transform: scale(1.7); transform-origin: 54.8% 62%; }
 
-/* Contact: darkened photo behind heading and form */
-.contact { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100svh; padding: calc(var(--header) + clamp(3rem, 7vw, 5.5rem)) clamp(1.25rem, 4vw, 3.5rem) clamp(3.5rem, 8vw, 6.5rem); overflow: hidden; background: #111; color: #fff; }
+/* Contact: the photo fills the screen and stays centred while the form scrolls over it */
+.contact { position: relative; isolation: isolate; display: grid; min-height: 100svh; background: #111; color: #fff; }
 .contact::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .78) 45%); }
-.contact-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
-.contact-body { width: 100%; max-width: 760px; }
+.contact > * { grid-area: 1 / 1; }
+.contact-photo { position: sticky; z-index: -2; top: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; object-position: 50% 30%; }
+.contact-body { place-self: center; width: 100%; max-width: 860px; padding: calc(var(--header) + clamp(3rem, 7vw, 5.5rem)) clamp(1.25rem, 4vw, 3.125rem) clamp(3.5rem, 8vw, 6.5rem); }
 .contact h1 { text-align: center; }
 .contact .lead { max-width: 34ch; margin: 1.5rem auto 3rem; font-size: clamp(1.5rem, 2.4vw, 1.875rem); text-align: center; text-wrap: balance; }
 .contact :focus-visible { outline-color: #fff; }
