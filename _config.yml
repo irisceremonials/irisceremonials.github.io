@@ -1,0 +1,4 @@
+# GitHub Pages: do not publish the full-size original photos or the README.
+exclude:
+  - foto
+  - README.md
