@@ -101,18 +101,18 @@ p:last-child { margin-bottom: 0; }
 .touch-phrase { font: 400 clamp(2.25rem, 10.4vw, 3.5rem)/.9 var(--script); text-wrap: balance; text-shadow: 0 0 24px rgb(0 0 0 / .45); }
 .touch .btn-light-solid { min-width: clamp(240px, 25vw, 440px); padding: clamp(.9rem, 1.5vw, 1.5rem) 2rem; font-size: clamp(1.5rem, 2.1vw, 2.125rem); line-height: 1.3; }
 /* Each photo is framed so the faces stay clear of the text */
-.touch-home > img { object-position: 50% 40%; transform: scale(1.85); transform-origin: 53.3% 40%; }
+.touch-home > img { object-position: 50% 20%; transform: scale(1.57); transform-origin: 58.3% 27%; }
 /* Close portrait: faces centred, text below them */
 .touch-artists { place-items: end center; height: clamp(440px, 56vw, 1100px); padding-bottom: clamp(1.25rem, 2.4vw, 2.75rem); }
 .touch-artists > img { object-position: 50% 0; transform: scale(1.05); transform-origin: 100% 0; }
 .touch-portfolio { height: clamp(420px, 44vw, 800px); }
 .touch-portfolio > img { object-position: 50% 0; transform: scale(1.7); transform-origin: 54.8% 62%; }
 
-/* Contact: the photo fills the screen and stays centred while the form scrolls over it */
-.contact { position: relative; isolation: isolate; display: grid; min-height: 100svh; background: #111; color: #fff; }
+/* Contact: darkened photo behind heading and form */
+.contact { position: relative; isolation: isolate; display: grid; min-height: 100svh; overflow: hidden; background: #111; color: #fff; }
 .contact::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .78) 45%); }
 .contact > * { grid-area: 1 / 1; }
-.contact-photo { position: sticky; z-index: -2; top: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; object-position: 50% 30%; }
+.contact-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .contact-body { place-self: center; width: 100%; max-width: 860px; padding: calc(var(--header) + clamp(3rem, 7vw, 5.5rem)) clamp(1.25rem, 4vw, 3.125rem) clamp(3.5rem, 8vw, 6.5rem); }
 .contact h1 { text-align: center; }
 .contact .lead { max-width: 34ch; margin: 1.5rem auto 3rem; font-size: clamp(1.5rem, 2.4vw, 1.875rem); text-align: center; text-wrap: balance; }
@@ -159,7 +159,10 @@ p:last-child { margin-bottom: 0; }
   .feature { height: 118vw; min-height: 420px; }
   #ceremonies { height: calc(118vw + var(--header)); }
   .performances-list { gap: 4rem; }
-  .touch-home > img { object-position: 54% 0; transform: scale(1.5); transform-origin: 49% 72%; }
+  .touch-home { height: min(133vw, 560px); }
+  .touch-home > img { object-position: 56% 0; transform: scale(1.17); transform-origin: 50% 97%; }
+  /* On phones the photo ends before the form does, so both artists fit in the width */
+  .contact-photo { height: 215vw; max-height: 100%; -webkit-mask-image: linear-gradient(#000 68%, transparent); mask-image: linear-gradient(#000 68%, transparent); }
   .touch-artists > img { object-position: 56% 0; transform: none; }
   .touch-portfolio { height: 420px; }
   .touch-portfolio .btn-light-solid { min-width: 240px; }
