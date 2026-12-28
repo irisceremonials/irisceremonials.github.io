@@ -1,35 +1,26 @@
-// Menu bar on phones and tablets: it scrolls away with the first photo instead of passing over
-// the faces. Further down the page it comes back when scrolling up.
+// Menu bar on phones and tablets: it hides when scrolling down and comes back as soon as
+// the page scrolls up.
 document.addEventListener("DOMContentLoaded", () => {
   const bar = document.querySelector(".site-header");
   const menu = document.getElementById("menu");
-  const photo = document.querySelector("main > section");
   const touch = window.matchMedia("(max-width: 767.98px), (hover: none)");
+  const show = () => bar.classList.remove("is-hidden");
   let last = 0;
 
-  const move = (offset, slide) => {
-    bar.classList.toggle("is-sliding", slide);
-    bar.style.transform = offset ? `translateY(${-offset}px)` : "";
-  };
-
   const update = () => {
-    const y = Math.max(0, window.scrollY);
-    const height = bar.offsetHeight;
-    if (!touch.matches || menu.classList.contains("show") || menu.classList.contains("collapsing")) {
-      move(0, false);
-    } else if (y < photo.offsetTop + photo.offsetHeight) {
-      move(Math.min(y, height), y > height);
-    } else if (Math.abs(y - last) > 4) {
-      move(y < last ? 0 : height, true);
-    }
+    // Ignore the bounce past the top and bottom of the page
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.min(Math.max(0, window.scrollY), end);
+    const menuOpen = menu.matches(".show, .collapsing");
+    if (!touch.matches || menuOpen || y < 5) show();
+    else if (Math.abs(y - last) < 5) return;
+    else bar.classList.toggle("is-hidden", y > last);
     last = y;
   };
 
   window.addEventListener("scroll", update, { passive: true });
   touch.addEventListener("change", update);
-  menu.addEventListener("hidden.bs.collapse", update);
-  bar.addEventListener("focusin", () => move(0, true));
-  update();
+  bar.addEventListener("focusin", show);
 });
 
 // Contact form, sent through the service set in data-endpoint in contact.html (see README.md).

@@ -39,7 +39,8 @@ p:last-child { margin-bottom: 0; }
 
 /* Header: see-through bar over the photo */
 .site-header { background: rgb(0 0 0 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.site-header.is-sliding { transition: transform .25s; }
+.site-header { transition: transform .25s; }
+.site-header.is-hidden { transform: translateY(-100%); }
 .site-header .navbar { min-height: var(--header); padding-block: .25rem; }
 .site-header :focus-visible { outline-color: #fff; }
 .navbar-nav { gap: clamp(.25rem, 1.5vw, 1.5rem); }
