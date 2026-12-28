@@ -10,6 +10,7 @@ Il sito è in due lingue: le pagine in italiano sono nella cartella principale, 
 | `artists.html` | `en/artists.html` | Le Artiste |
 | `portfolio.html` | `en/portfolio.html` | La Cerimonia, L'Aperitivo e i video |
 | `contact.html` | `en/contact.html` | Contatti, con il modulo |
+| `privacy.html` | `en/privacy.html` | Informativa sulla privacy |
 
 | File | Contenuto |
 |---|---|
@@ -18,7 +19,7 @@ Il sito è in due lingue: le pagine in italiano sono nella cartella principale, 
 | `assets/img/` | Foto ottimizzate usate dal sito |
 | `foto/` | Foto originali, non pubblicate sul sito (vedi `_config.yml`) |
 
-Se cambia un testo, un video o una foto, va aggiornato in tutte e due le lingue. Menu e pulsanti social sono ripetuti in ognuna delle otto pagine.
+Se cambia un testo, un video o una foto, va aggiornato in tutte e due le lingue. Menu e pulsanti social sono ripetuti in ognuna delle dieci pagine.
 
 ## Modulo contatti
 
