@@ -1,35 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Iris Ceremonials</title>
-  <meta name="description" content="Get in touch with Iris Ceremonials about your event.">
+  <title>Contatti | Iris Ceremonials</title>
+  <meta name="description" content="Scrivete a Iris Ceremonials per la musica del vostro evento.">
   <meta name="theme-color" content="#1a1a1a">
-  <meta property="og:title" content="Contact | Iris Ceremonials">
-  <meta property="og:description" content="Get in touch with Iris Ceremonials about your event.">
+  <link rel="canonical" href="https://irisceremonials.github.io/contact.html">
+  <link rel="alternate" hreflang="it" href="https://irisceremonials.github.io/contact.html">
+  <link rel="alternate" hreflang="en" href="https://irisceremonials.github.io/en/contact.html">
+  <meta property="og:title" content="Contatti | Iris Ceremonials">
+  <meta property="og:description" content="Scrivete a Iris Ceremonials per la musica del vostro evento.">
   <meta property="og:image" content="https://irisceremonials.github.io/assets/img/share.jpg">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preload" href="assets/fonts/italianno-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
+  <a class="visually-hidden-focusable skip" href="#main">Vai al contenuto</a>
 
   <!-- Navigation -->
   <header class="site-header fixed-top">
-    <nav class="navbar navbar-dark navbar-expand-md container-xxl" aria-label="Main">
+    <nav class="navbar navbar-dark navbar-expand-md container-xxl" aria-label="Principale">
       <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="artists.html">The Artists</a></li>
+          <li class="nav-item"><a class="nav-link" href="artists.html">Le Artiste</a></li>
           <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contatti</a></li>
+          <li class="nav-item nav-lang" role="group" aria-label="Lingua">
+            <a class="nav-link active" aria-current="true" href="contact.html" lang="it" hreflang="it" aria-label="Italiano">IT</a>
+            <a class="nav-link" href="en/contact.html" lang="en" hreflang="en" aria-label="English">EN</a>
+          </li>
         </ul>
       </div>
     </nav>
@@ -41,42 +49,43 @@
     <section class="contact">
       <img class="contact-photo" src="assets/img/contact-main-2400.webp" srcset="assets/img/contact-main-900.webp 900w, assets/img/contact-main-1600.webp 1600w, assets/img/contact-main-2400.webp 2400w" sizes="(max-width: 767px) 300vw, 125vw" width="2400" height="1730" alt="" fetchpriority="high">
       <div class="contact-body">
-        <h1>Contact Us</h1>
-        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <form id="contact-form" data-endpoint="https://api.web3forms.com/submit" novalidate>
+        <h1>Contatti</h1>
+        <p class="lead">Raccontateci il vostro evento: saremo felici di rispondervi.</p>
+        <form id="contact-form" data-endpoint="https://api.web3forms.com/submit" data-sent="Grazie, il vostro messaggio è stato inviato." data-failed="Il messaggio non è stato inviato. Riprovate tra qualche minuto." novalidate>
           <input type="hidden" name="access_key" value="bd859e03-fee3-4e90-9d45-50e8107be520">
-          <input type="hidden" name="subject" value="New enquiry from the Iris Ceremonials website">
-          <input type="hidden" name="from_name" value="Iris Ceremonials website">
+          <input type="hidden" name="subject" value="Nuova richiesta dal sito Iris Ceremonials">
+          <input type="hidden" name="from_name" value="Sito Iris Ceremonials">
+          <input type="hidden" name="Lingua" value="Italiano">
           <div class="row g-4">
             <div class="col-sm-6">
-              <label class="form-label" for="first-name">First Name</label>
-              <input class="form-control" id="first-name" name="First name" type="text" autocomplete="given-name" required>
-              <div class="invalid-feedback">Please enter your first name.</div>
+              <label class="form-label" for="first-name">Nome</label>
+              <input class="form-control" id="first-name" name="Nome" type="text" autocomplete="given-name" required>
+              <div class="invalid-feedback">Inserite il vostro nome.</div>
             </div>
             <div class="col-sm-6">
-              <label class="form-label" for="last-name">Last Name</label>
-              <input class="form-control" id="last-name" name="Last name" type="text" autocomplete="family-name" required>
-              <div class="invalid-feedback">Please enter your last name.</div>
+              <label class="form-label" for="last-name">Cognome</label>
+              <input class="form-control" id="last-name" name="Cognome" type="text" autocomplete="family-name" required>
+              <div class="invalid-feedback">Inserite il vostro cognome.</div>
             </div>
             <div class="col-12">
               <label class="form-label" for="email">E-mail</label>
               <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
-              <div class="invalid-feedback">Please enter a valid e-mail address.</div>
+              <div class="invalid-feedback">Inserite un indirizzo e-mail valido.</div>
             </div>
             <div class="col-12">
-              <label class="form-label" for="message">Message</label>
+              <label class="form-label" for="message">Messaggio</label>
               <textarea class="form-control" id="message" name="message" rows="6" required></textarea>
-              <div class="invalid-feedback">Please write a message.</div>
+              <div class="invalid-feedback">Scrivete un messaggio.</div>
             </div>
             <div class="col-12">
-              <label class="form-label" for="referral">How did you hear about us?</label>
-              <input class="form-control" id="referral" name="How did you hear about us?" type="text">
+              <label class="form-label" for="referral">Come ci avete conosciute?</label>
+              <input class="form-control" id="referral" name="Come ci ha conosciute" type="text">
             </div>
             <div class="trap" aria-hidden="true">
               <input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
             </div>
             <div class="col-12">
-              <button class="btn btn-light-solid" type="submit">Send</button>
+              <button class="btn btn-light-solid" type="submit">Invia</button>
               <p class="form-status" role="status"></p>
             </div>
           </div>

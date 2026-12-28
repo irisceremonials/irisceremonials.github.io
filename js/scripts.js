@@ -18,10 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
       form.querySelector(":invalid").focus();
       return;
     }
-    if (!form.dataset.endpoint) {
-      say("This form is not active yet, so your message was not sent.", true);
-      return;
-    }
     button.disabled = true;
     try {
       const response = await fetch(form.dataset.endpoint, {
@@ -33,9 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!response.ok || !result.success) throw new Error(result.message);
       form.reset();
       form.classList.remove("was-validated");
-      say("Thank you, your message has been sent.");
+      say(form.dataset.sent);
     } catch {
-      say("Your message was not sent. Please try again in a few minutes.", true);
+      say(form.dataset.failed, true);
     } finally {
       button.disabled = false;
     }
