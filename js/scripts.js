@@ -1,3 +1,37 @@
+// Menu bar on phones and tablets: it scrolls away with the first photo instead of passing over
+// the faces. Further down the page it comes back when scrolling up.
+document.addEventListener("DOMContentLoaded", () => {
+  const bar = document.querySelector(".site-header");
+  const menu = document.getElementById("menu");
+  const photo = document.querySelector("main > section");
+  const touch = window.matchMedia("(max-width: 767.98px), (hover: none)");
+  let last = 0;
+
+  const move = (offset, slide) => {
+    bar.classList.toggle("is-sliding", slide);
+    bar.style.transform = offset ? `translateY(${-offset}px)` : "";
+  };
+
+  const update = () => {
+    const y = Math.max(0, window.scrollY);
+    const height = bar.offsetHeight;
+    if (!touch.matches || menu.classList.contains("show") || menu.classList.contains("collapsing")) {
+      move(0, false);
+    } else if (y < photo.offsetTop + photo.offsetHeight) {
+      move(Math.min(y, height), y > height);
+    } else if (Math.abs(y - last) > 4) {
+      move(y < last ? 0 : height, true);
+    }
+    last = y;
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  touch.addEventListener("change", update);
+  menu.addEventListener("hidden.bs.collapse", update);
+  bar.addEventListener("focusin", () => move(0, true));
+  update();
+});
+
 // Contact form, sent through the service set in data-endpoint in contact.html (see README.md).
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("contact-form");

@@ -14,7 +14,7 @@ Il sito è in due lingue: le pagine in italiano sono nella cartella principale, 
 | File | Contenuto |
 |---|---|
 | `css/styles.css` | Colori, caratteri e impaginazione |
-| `js/scripts.js` | Invio del modulo contatti |
+| `js/scripts.js` | Barra del menu su telefono e invio del modulo contatti |
 | `assets/img/` | Foto ottimizzate usate dal sito |
 | `foto/` | Foto originali, non pubblicate sul sito (vedi `_config.yml`) |
 

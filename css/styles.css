@@ -39,6 +39,7 @@ p:last-child { margin-bottom: 0; }
 
 /* Header: see-through bar over the photo */
 .site-header { background: rgb(0 0 0 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.site-header.is-sliding { transition: transform .25s; }
 .site-header .navbar { min-height: var(--header); padding-block: .25rem; }
 .site-header :focus-visible { outline-color: #fff; }
 .navbar-nav { gap: clamp(.25rem, 1.5vw, 1.5rem); }
@@ -166,7 +167,7 @@ p:last-child { margin-bottom: 0; }
   .nav-lang img { width: 36px; height: 27px; }
   .navbar-dark .navbar-nav .nav-link { padding-block: .6rem; font-size: 1.25rem; }
   .feature { height: 118vw; min-height: 420px; }
-  #ceremonies { height: calc(118vw + var(--header)); min-height: 440px; --drop: 40px; }
+  #ceremonies { height: calc(118vw + var(--header)); min-height: 440px; --drop: 58px; }
   .performances-list { gap: 4rem; }
   .touch-home { height: min(133vw, 560px); }
   .touch-home > img { object-position: 56% 0; transform: scale(1.17); transform-origin: 50% 97%; }
@@ -177,7 +178,8 @@ p:last-child { margin-bottom: 0; }
   .touch-portfolio .btn-light-solid { min-width: 240px; }
   .touch-portfolio > img { transform: scale(1.24); transform-origin: 66.7% 88%; }
   .logotype span:first-child { font-size: 19.4vw; }
-  .hero-home, .hero-artists { height: 118vw; min-height: 0; background: #C2B9B6; }
-  .hero-home > img, .hero-artists > img { top: 22px; height: calc(100% - 22px); }
+  .hero-home, .hero-artists { height: calc(118vw + 26px); min-height: 0; background: #bfb7b6; }
+  .hero-home { background: #dbd5d0; }
+  .hero-home > img, .hero-artists > img { top: 48px; height: calc(100% - 48px); }
   .hero-artists > img { object-position: 66% 50%; }
 }
