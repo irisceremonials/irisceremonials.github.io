@@ -67,7 +67,7 @@ p:last-child { margin-bottom: 0; }
 .feature > img { object-position: 53% 22%; }
 .feature .photo-text { margin: 0; padding-bottom: clamp(1.75rem, 3.5vw, 3.25rem); }
 /* The first photo of the page also sits under the menu bar */
-#ceremonies { height: calc(clamp(400px, 42vw, 760px) + var(--header)); }
+#ceremonies { height: calc(clamp(520px, 55vw, 1080px) + var(--header)); }
 /* On narrow or zoomed screens the photo starts a little lower, so the bar never covers Claudia's head */
 #ceremonies { background: #b4a195; --drop: max(0px, 84px - 6.3vw); }
 #ceremonies > img { top: var(--drop); height: calc(100% - var(--drop)); object-position: 53% 0; }
